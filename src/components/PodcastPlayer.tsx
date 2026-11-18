@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Play, Pause, Headphones, Clock } from 'lucide-react';
+import { Play, Pause, Headphones, Clock, LoaderCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 import podcastCZ from '@/assets/podcast-obseum.mp3.asset.json';
 import podcastEN from '@/assets/podcast-obseum-en.mp3.asset.json';
@@ -8,7 +9,10 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const PodcastPlayer: React.FC = () => {
   const { t, language } = useLanguage();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playAttemptRef = useRef(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -21,13 +25,20 @@ const PodcastPlayer: React.FC = () => {
     if (!audio) return;
 
     // Pause and reset when source changes
+    playAttemptRef.current += 1;
     audio.pause();
     setIsPlaying(false);
+    setIsLoading(false);
+    setHasError(false);
     setProgress(0);
     setCurrentTime(0);
     setDuration(0);
     audio.src = audioUrl;
     audio.load();
+    return () => {
+      playAttemptRef.current += 1;
+      audio.pause();
+    };
   }, [audioUrl]);
 
   useEffect(() => {
@@ -35,7 +46,7 @@ const PodcastPlayer: React.FC = () => {
     if (!audio) return;
 
     const updateProgress = () => {
-      if (audio.duration) {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
         setDuration(audio.duration);
         setCurrentTime(audio.currentTime);
         setProgress((audio.currentTime / audio.duration) * 100);
@@ -43,31 +54,72 @@ const PodcastPlayer: React.FC = () => {
     };
 
     const handleEnded = () => {
+      audio.currentTime = 0;
       setIsPlaying(false);
+      setIsLoading(false);
       setProgress(0);
       setCurrentTime(0);
+    };
+
+    const handlePlaying = () => {
+      setIsPlaying(true);
+      setIsLoading(false);
+      setHasError(false);
+    };
+    const handlePause = () => {
+      setIsPlaying(false);
+      setIsLoading(false);
+    };
+    const handleError = () => {
+      setIsPlaying(false);
+      setIsLoading(false);
+      setHasError(true);
     };
 
     audio.addEventListener('timeupdate', updateProgress);
     audio.addEventListener('loadedmetadata', updateProgress);
     audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('playing', handlePlaying);
+    audio.addEventListener('pause', handlePause);
+    audio.addEventListener('error', handleError);
 
     return () => {
       audio.removeEventListener('timeupdate', updateProgress);
       audio.removeEventListener('loadedmetadata', updateProgress);
       audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('playing', handlePlaying);
+      audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('error', handleError);
     };
   }, [audioUrl]);
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (isPlaying) {
+    if (!audio.paused) {
+      playAttemptRef.current += 1;
       audio.pause();
-    } else {
-      audio.play();
+      return;
     }
-    setIsPlaying(!isPlaying);
+
+    const attempt = ++playAttemptRef.current;
+    setHasError(false);
+    setIsLoading(true);
+    if (audio.error) audio.load();
+    if (audio.ended) audio.currentTime = 0;
+    try {
+      await audio.play();
+      if (attempt !== playAttemptRef.current) return;
+      setIsPlaying(!audio.paused);
+    } catch (error) {
+      if (attempt !== playAttemptRef.current) return;
+      setIsPlaying(false);
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setHasError(true);
+      }
+    } finally {
+      if (attempt === playAttemptRef.current) setIsLoading(false);
+    }
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -75,6 +127,7 @@ const PodcastPlayer: React.FC = () => {
     if (!audio || !duration) return;
     const newTime = (parseFloat(e.target.value) / 100) * duration;
     audio.currentTime = newTime;
+    setCurrentTime(newTime);
     setProgress(parseFloat(e.target.value));
   };
 
@@ -124,13 +177,18 @@ const PodcastPlayer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              <button
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
                 onClick={togglePlay}
-                className="shrink-0 w-12 h-12 rounded-full bg-lime text-lime-ink flex items-center justify-center hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--teal-deep))]"
+                disabled={isLoading}
+                aria-busy={isLoading}
+                className="shrink-0 w-12 h-12 rounded-full bg-lime text-lime-ink flex items-center justify-center hover:bg-lime hover:text-lime-ink hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--teal-deep))]"
                 aria-label={isPlaying ? t('podcast.pause') : t('podcast.play')}
               >
-                {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
-              </button>
+                {isLoading ? <LoaderCircle className="w-5 h-5 animate-spin motion-reduce:animate-none" /> : isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
+              </Button>
 
               <div className="flex-1">
                 <input
@@ -139,6 +197,7 @@ const PodcastPlayer: React.FC = () => {
                   max={100}
                   value={progress}
                   onChange={handleSeek}
+                  disabled={!duration || hasError}
                   className="w-full h-1.5 appearance-none rounded-full cursor-pointer"
                   style={{
                     background: `linear-gradient(to right, hsl(var(--lime)) ${progress}%, hsl(0 0% 100% / 0.15) ${progress}%)`,
@@ -151,6 +210,14 @@ const PodcastPlayer: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {hasError && (
+              <p role="alert" className="mt-4 text-sm text-cream">
+                {language === 'en'
+                  ? 'Audio could not be played. Press play to try again.'
+                  : 'Audio se nepodařilo přehrát. Zkuste znovu stisknout přehrávání.'}
+              </p>
+            )}
 
             <audio ref={audioRef} src={audioUrl} preload="metadata" />
           </div>
