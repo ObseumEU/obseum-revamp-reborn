@@ -4,10 +4,25 @@
 
 Obseum pomáhá českým firmám automatizovat opakující se procesy, nasazovat AI agenty, generovat leady přes LinkedIn, automatizovat zpracování dokumentů a budovat virtuální asistenty pro zákaznickou podporu.
 
+## Fakta o firmě
+
+- Název: Obseum s.r.o., IČO 07098308, DIČ CZ07098308, datová schránka 7xm8rjr
+- Sídlo: Rybná 716/24, Staré Město, 110 00 Praha, Česká republika
+- Kontakt: info@obseum.cz, +420 724 676 829
+- Zaměření: implementace AI a automatizace procesů pro malé, střední i velké firmy; AI agenti, zpracování dokumentů, virtuální asistenti, vývoj software na míru, penetrační testy
+- Jazyky webu a komunikace: čeština, angličtina
+- Spolupráce: úvodní konzultace → návrh řešení → nasazení po částech → provoz a údržba. Cena je vždy stanovena předem po první konzultaci; data zpracováváme dle GDPR.
+
+## Často kladené otázky
+
+- Nejsme moc malí na AI? Ne — menší firma pocítí přínos často rychleji.
+- Jak dlouho trvá nasazení? Jednodušší automatizace 2–4 týdny, větší projekty po etapách.
+- Kolik to stojí? Konkrétní cenu sdělíme po první konzultaci, vždy předem.
+
 ## Hlavní stránky
 
 - [Domů](https://obseum-revamp-reborn.lovable.app/): Přehled služeb a referencí
-- [AI řešení (katalog)](https://obseum-revamp-reborn.lovable.app/use-cases): 61+ konkrétních AI řešení v 15 oblastech
+- [AI řešení (katalog)](https://obseum-revamp-reborn.lovable.app/use-cases): 56 konkrétních AI řešení v 15 oblastech (CZ i EN)
 - [Career](https://obseum-revamp-reborn.lovable.app/career): Volné pozice
 - [Blog: AI automatizace pro malé firmy](https://obseum-revamp-reborn.lovable.app/blog/ai-automation-small-business)
 
