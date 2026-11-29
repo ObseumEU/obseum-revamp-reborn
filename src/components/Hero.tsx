@@ -4,7 +4,8 @@ import { ArrowRight, Clock, Smile, TrendingUp, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Hero = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const en = language === "en";
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -54,9 +55,9 @@ const Hero = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
             {[
-              { Icon: Clock, t: "Ušetříte čas", s: "průměrně 12 hodin týdně", tone: "bg-tone-mint text-tone-mint-ink" },
-              { Icon: Smile, t: "Spokojení zákazníci", s: "odpověď do pár vteřin", tone: "bg-tone-sky text-tone-sky-ink" },
-              { Icon: TrendingUp, t: "Více obchodů", s: "žádná poptávka nezapadne", tone: "bg-tone-lime text-tone-lime-ink" },
+              { Icon: Clock, t: en ? "Save time" : "Ušetříte čas", s: en ? "12 hours a week on average" : "průměrně 12 hodin týdně", tone: "bg-tone-mint text-tone-mint-ink" },
+              { Icon: Smile, t: en ? "Happy customers" : "Spokojení zákazníci", s: en ? "replies within seconds" : "odpověď do pár vteřin", tone: "bg-tone-sky text-tone-sky-ink" },
+              { Icon: TrendingUp, t: en ? "More deals" : "Více obchodů", s: en ? "no inquiry slips through" : "žádná poptávka nezapadne", tone: "bg-tone-lime text-tone-lime-ink" },
             ].map(({ Icon, t: title, s, tone }) => (
               <div
                 key={title}

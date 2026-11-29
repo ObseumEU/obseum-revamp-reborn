@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
+import { totalSolutionsCount } from "@/data/useCases";
 
 const Header = () => {
   const { language, setLanguage, t } = useLanguage();
@@ -39,8 +40,8 @@ const Header = () => {
             to="/use-cases"
             className="px-3 py-1.5 rounded-full hover:text-lime hover:bg-white/5 transition inline-flex items-center gap-2"
           >
-            AI řešení
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-lime text-lime-ink">63</span>
+            {language === "en" ? "AI solutions" : "AI řešení"}
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-lime text-lime-ink">{totalSolutionsCount()}</span>
           </Link>
           <button
             onClick={() => goToAnchor("process")}
@@ -52,7 +53,7 @@ const Header = () => {
             to="/career"
             className="px-3 py-1.5 rounded-full hover:text-lime hover:bg-white/5 transition"
           >
-            Career
+            {language === "en" ? "Careers" : "Kariéra"}
           </Link>
 
           <div className="flex items-center gap-1 pl-2 ml-1 border-l border-white/10">

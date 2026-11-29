@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
@@ -9,6 +10,7 @@ type Props = {
 };
 
 const SolutionCard = ({ to, title, tagline, tags }: Props) => {
+  const en = useLanguage().language === "en";
   return (
     <Link
       to={to}
@@ -29,7 +31,7 @@ const SolutionCard = ({ to, title, tagline, tags }: Props) => {
         </div>
       )}
       <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:gap-2.5 transition-all">
-        Číst více
+        {en ? "Read more" : "Číst více"}
         <ArrowUpRight className="h-4 w-4" />
       </div>
     </Link>

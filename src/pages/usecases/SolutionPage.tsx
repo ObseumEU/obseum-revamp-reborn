@@ -6,7 +6,7 @@ import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/usecases/Breadcrumbs";
 import SolutionCard from "@/components/usecases/SolutionCard";
-import { getSolutionBySlug } from "@/data/useCases";
+import { useLocalizedUseCases } from "@/hooks/useLocalizedUseCases";
 
 const SITE_URL = "https://obseum-revamp-reborn.lovable.app";
 
@@ -15,7 +15,8 @@ const SolutionPage = () => {
     category: string;
     solution: string;
   }>();
-  const data = categorySlug && solutionSlug ? getSolutionBySlug(categorySlug, solutionSlug) : null;
+  const { getSolution, en } = useLocalizedUseCases();
+  const data = categorySlug && solutionSlug ? getSolution(categorySlug, solutionSlug) : null;
 
   if (!data) return <Navigate to="/use-cases" replace />;
   const { category, solution } = data;
@@ -27,8 +28,8 @@ const SolutionPage = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Domů", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "AI řešení", item: `${SITE_URL}/use-cases` },
+        { "@type": "ListItem", position: 1, name: en ? "Home" : "Domů", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: en ? "AI solutions" : "AI řešení", item: `${SITE_URL}/use-cases` },
         {
           "@type": "ListItem",
           position: 3,
@@ -70,8 +71,8 @@ const SolutionPage = () => {
             <div className="mb-8">
               <Breadcrumbs
                 items={[
-                  { label: "Domů", to: "/" },
-                  { label: "AI řešení", to: "/use-cases" },
+                  { label: en ? "Home" : "Domů", to: "/" },
+                  { label: en ? "AI solutions" : "AI řešení", to: "/use-cases" },
                   { label: category.title, to: `/use-cases/${category.slug}` },
                   { label: solution.title },
                 ]}
@@ -102,7 +103,7 @@ const SolutionPage = () => {
                 {solution.tags.length > 0 && (
                   <div className="pt-6 border-t border-ink/10">
                     <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/60 mb-3">
-                      Technologie a oblast
+                      {en ? "Technology & field" : "Technologie a oblast"}
                     </h2>
                     <div className="flex flex-wrap gap-2">
                       {solution.tags.map((tag) => (
@@ -121,7 +122,7 @@ const SolutionPage = () => {
               {/* Benefits sidebar */}
               <aside className="bg-white rounded-3xl p-7 shadow-soft border border-ink/5 h-fit lg:sticky lg:top-24">
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/60 mb-4">
-                  Co získáte
+                  {en ? "What you get" : "Co získáte"}
                 </h2>
                 <ul className="space-y-3 mb-6">
                   {solution.benefits.map((b) => (
@@ -138,7 +139,7 @@ const SolutionPage = () => {
                   className="w-full rounded-full bg-lime text-lime-ink hover:bg-lime/90 hover:scale-100 font-semibold"
                 >
                   <Link to="/#contact">
-                    Domluvit konzultaci
+                    {en ? "Book a consultation" : "Domluvit konzultaci"}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -154,7 +155,7 @@ const SolutionPage = () => {
               <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
                 <div>
                   <span className="text-xs uppercase tracking-[0.2em] font-semibold text-ink/50 mb-2 block">
-                    Další z kategorie
+                    {en ? "More from this category" : "Další z kategorie"}
                   </span>
                   <h2 className="text-3xl md:text-4xl font-bold text-ink">{category.title}</h2>
                 </div>
@@ -162,7 +163,7 @@ const SolutionPage = () => {
                   to={`/use-cases/${category.slug}`}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-ink-2 transition"
                 >
-                  Zobrazit všechna ({category.solutions.length})
+                  {en ? "View all" : "Zobrazit všechna"} ({category.solutions.length})
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

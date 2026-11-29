@@ -83,8 +83,8 @@ const Career = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Seo
-        title="Kariéra — Obseum | Otevřené pozice v AI a kyberbezpečnosti"
-        description="Hledáme Penetration Testera a Solution Architekta. Pojďte stavět budoucnost AI a bezpečnosti v Obseum."
+        title="Careers — Obseum | Open positions in AI and cybersecurity"
+        description="We are hiring a Penetration Tester and a Solution Architect. Help build the future of AI and security at Obseum."
         path="/career"
         jsonLd={jobPostings}
       />

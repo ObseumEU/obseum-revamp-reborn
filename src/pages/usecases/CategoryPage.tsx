@@ -5,13 +5,14 @@ import Seo from "@/components/Seo";
 import UseCasesHero from "@/components/usecases/UseCasesHero";
 import SolutionCard from "@/components/usecases/SolutionCard";
 import Breadcrumbs from "@/components/usecases/Breadcrumbs";
-import { getCategoryBySlug } from "@/data/useCases";
+import { useLocalizedUseCases } from "@/hooks/useLocalizedUseCases";
 
 const SITE_URL = "https://obseum-revamp-reborn.lovable.app";
 
 const CategoryPage = () => {
   const { category: categorySlug } = useParams<{ category: string }>();
-  const category = categorySlug ? getCategoryBySlug(categorySlug) : null;
+  const { getCategory, en } = useLocalizedUseCases();
+  const category = categorySlug ? getCategory(categorySlug) : null;
 
   if (!category) return <Navigate to="/use-cases" replace />;
 
@@ -20,8 +21,8 @@ const CategoryPage = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Domů", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "AI řešení", item: `${SITE_URL}/use-cases` },
+        { "@type": "ListItem", position: 1, name: en ? "Home" : "Domů", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: en ? "AI solutions" : "AI řešení", item: `${SITE_URL}/use-cases` },
         { "@type": "ListItem", position: 3, name: category.title, item: `${SITE_URL}/use-cases/${category.slug}` },
       ],
     },
@@ -43,8 +44,8 @@ const CategoryPage = () => {
   return (
     <div className="min-h-screen bg-cream">
       <Seo
-        title={`${category.title} — AI řešení | Obseum`}
-        description={`${category.subtitle}. ${category.solutions.length} konkrétních AI řešení pro váš byznys.`}
+        title={`${category.title} — ${en ? "AI solutions" : "AI řešení"} | Obseum`}
+        description={en ? `${category.subtitle}. ${category.solutions.length} concrete AI solutions for your business.` : `${category.subtitle}. ${category.solutions.length} konkrétních AI řešení pro váš byznys.`}
         path={`/use-cases/${category.slug}`}
         jsonLd={jsonLd}
       />
@@ -54,8 +55,8 @@ const CategoryPage = () => {
           <div className="mt-8">
             <Breadcrumbs
               items={[
-                { label: "Domů", to: "/" },
-                { label: "AI řešení", to: "/use-cases" },
+                { label: en ? "Home" : "Domů", to: "/" },
+                { label: en ? "AI solutions" : "AI řešení", to: "/use-cases" },
                 { label: category.title },
               ]}
             />

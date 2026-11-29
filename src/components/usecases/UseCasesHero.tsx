@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ReactNode } from "react";
 import { Lightbulb } from "lucide-react";
 
@@ -8,7 +9,9 @@ type Props = {
   children?: ReactNode;
 };
 
-const UseCasesHero = ({ eyebrow = "AI řešení", title, subtitle, children }: Props) => {
+const UseCasesHero = ({ eyebrow, title, subtitle, children }: Props) => {
+  const en = useLanguage().language === "en";
+  eyebrow = eyebrow ?? (en ? "AI solutions" : "AI řešení");
   return (
     <section className="bg-[hsl(var(--teal-deep))] text-cream pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="container mx-auto px-6">

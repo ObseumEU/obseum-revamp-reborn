@@ -3,19 +3,19 @@ import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import UseCasesHero from "@/components/usecases/UseCasesHero";
 import CategoryCard from "@/components/usecases/CategoryCard";
-import { categories, totalSolutionsCount } from "@/data/useCases";
+import { useLocalizedUseCases } from "@/hooks/useLocalizedUseCases";
 
 const SITE_URL = "https://obseum-revamp-reborn.lovable.app";
 
 const UseCasesIndex = () => {
-  const total = totalSolutionsCount();
+  const { categories, total, en } = useLocalizedUseCases();
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "AI řešení",
+    name: en ? "AI solutions" : "AI řešení",
     url: `${SITE_URL}/use-cases`,
-    description: `Katalog ${total}+ AI řešení napříč ${categories.length} kategoriemi — od automatizace procesů po prediktivní analytiku.`,
+    description: en ? `A catalog of ${total}+ AI solutions across ${categories.length} categories — from process automation to predictive analytics.` : `Katalog ${total}+ AI řešení napříč ${categories.length} kategoriemi — od automatizace procesů po prediktivní analytiku.`,
     hasPart: categories.map((c) => ({
       "@type": "CreativeWork",
       name: c.title,
@@ -27,16 +27,16 @@ const UseCasesIndex = () => {
   return (
     <div className="min-h-screen bg-cream">
       <Seo
-        title="AI řešení pro váš byznys | Obseum"
-        description={`${total}+ konkrétních AI řešení v ${categories.length} oborech. Automatizace, prediktivní analytika, dokumenty, bezpečnost a další.`}
+        title={en ? "AI solutions for your business | Obseum" : "AI řešení pro váš byznys | Obseum"}
+        description={en ? `${total}+ concrete AI solutions in ${categories.length} fields. Automation, predictive analytics, documents, security and more.` : `${total}+ konkrétních AI řešení v ${categories.length} oborech. Automatizace, prediktivní analytika, dokumenty, bezpečnost a další.`}
         path="/use-cases"
         jsonLd={jsonLd}
       />
       <Header />
       <main>
         <UseCasesHero
-          title="AI řešení"
-          subtitle={`Jak pomáháme firmám v různých odvětvích s digitální transformací. ${total} konkrétních řešení napříč ${categories.length} oblastmi.`}
+          title={en ? "AI solutions" : "AI řešení"}
+          subtitle={en ? `How we help companies in various industries with digital transformation. ${total} concrete solutions across ${categories.length} areas.` : `Jak pomáháme firmám v různých odvětvích s digitální transformací. ${total} konkrétních řešení napříč ${categories.length} oblastmi.`}
         />
 
         <section className="py-16 md:py-20 -mt-12">

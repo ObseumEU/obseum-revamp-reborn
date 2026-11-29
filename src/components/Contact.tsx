@@ -7,17 +7,18 @@ import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const Contact = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const en = language === "en";
   const [form, setForm] = useState({ name: "", company: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Poptávka: ${form.company || form.name}`);
+    const subject = encodeURIComponent(`${en ? "Inquiry" : "Poptávka"}: ${form.company || form.name}`);
     const body = encodeURIComponent(
-      `Jméno: ${form.name}\nFirma: ${form.company}\nE-mail: ${form.email}\n\n${form.message}`
+      `${en ? "Name" : "Jméno"}: ${form.name}\n${en ? "Company" : "Firma"}: ${form.company}\nE-mail: ${form.email}\n\n${form.message}`
     );
     window.location.href = `mailto:info@obseum.cz?subject=${subject}&body=${body}`;
-    toast({ title: "Otevírám e-mailového klienta…" });
+    toast({ title: en ? "Opening your email app…" : "Otevírám e-mailového klienta…" });
   };
 
   return (
@@ -60,7 +61,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-cream/55">{t("contact.address")}</div>
-                  <div className="font-semibold">Rybná 716/24, 110 00 Praha</div>
+                  <div className="font-semibold">Rybná 716/24, 110 00 {en ? "Prague" : "Praha"}</div>
                 </div>
               </div>
             </div>

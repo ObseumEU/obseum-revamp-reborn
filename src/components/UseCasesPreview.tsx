@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CategoryCard from "@/components/usecases/CategoryCard";
-import { categories, totalSolutionsCount } from "@/data/useCases";
+import { useLocalizedUseCases } from "@/hooks/useLocalizedUseCases";
 
 const UseCasesPreview = () => {
-  const total = totalSolutionsCount();
+  const { categories, total, en } = useLocalizedUseCases();
   // Featured: take 6 most relevant SME-friendly categories
   const featured = categories.filter((c) =>
     ["automatizace-procesu", "dokumenty-obsah", "zakaznicka-podpora", "marketing", "prodej-obchod", "finance"].includes(c.slug)
@@ -16,21 +16,22 @@ const UseCasesPreview = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 max-w-7xl mx-auto">
           <div className="max-w-2xl">
             <span className="text-xs uppercase tracking-[0.22em] font-semibold text-ink/50 mb-3 block">
-              AI řešení
+              {en ? "AI solutions" : "AI řešení"}
             </span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tightest leading-[1.05] mb-4 text-ink">
-              Jak pomáháme firmám napříč obory
+              {en ? "How we help companies across industries" : "Jak pomáháme firmám napříč obory"}
             </h2>
             <p className="text-lg text-ink/65 leading-relaxed">
-              {total} konkrétních AI řešení ve {categories.length} oblastech — od automatizace
-              procesů po prediktivní analytiku.
+              {en
+                ? `${total} concrete AI solutions across ${categories.length} areas — from process automation to predictive analytics.`
+                : `${total} konkrétních AI řešení ve ${categories.length} oblastech — od automatizace procesů po prediktivní analytiku.`}
             </p>
           </div>
           <Link
             to="/use-cases"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-cream text-sm font-semibold hover:bg-ink-2 transition shrink-0"
           >
-            Zobrazit všech {categories.length} kategorií
+            {en ? `View all ${categories.length} categories` : `Zobrazit všech ${categories.length} kategorií`}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
